@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Phonk Music</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>Phonk Music</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="{% url 'home' %}" class="nav-link">
+                        <i class="fas fa-home"></i> Bosh sahifa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'add_video' %}" class="nav-link">
+                        <i class="fas fa-plus-circle"></i> Video qo'shish
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'my_videos' %}" class="nav-link">
+                        <i class="fas fa-video"></i> Mening videolarim
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="profile-container">
+            <div class="profile-header">
+                <div class="profile-avatar-section">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="{{ user.username }}" class="profile-avatar">
+                    {% else %}
+                        <div class="profile-avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    {% endif %}
+                    <a href="{% url 'edit_profile' %}" class="btn-edit-avatar">
+                        <i class="fas fa-camera"></i> Tahrirlash
+                    </a>
+                </div>
+                <div class="profile-info-section">
+                    <h1>{{ user.username }}</h1>
+                    {% if profile.bio %}
+                    <p class="profile-bio">{{ profile.bio }}</p>
+                    {% else %}
+                    <p class="profile-bio-empty">Bio qo'shilmagan</p>
+                    {% endif %}
+                    <div class="profile-meta">
+                        {% if profile.location %}
+                        <span><i class="fas fa-map-marker-alt"></i> {{ profile.location }}</span>
+                        {% endif %}
+                        {% if profile.website %}
+                        <span><i class="fas fa-globe"></i> <a href="{{ profile.website }}" target="_blank">Veb-sayt</a></span>
+                        {% endif %}
+                        {% if profile.phone %}
+                        <span><i class="fas fa-phone"></i> {{ profile.phone }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ videos_count }}</h3>
+                        <p>Videolar</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ total_views }}</h3>
+                        <p>Jami ko'rishlar</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>{{ profile.created_at|date:"d.m.Y" }}</h3>
+                        <p>Ro'yxatdan o'tgan</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <a href="{% url 'edit_profile' %}" class="btn-primary">
+                    <i class="fas fa-edit"></i> Profilni tahrirlash
+                </a>
+                <a href="{% url 'change_password' %}" class="btn-secondary">
+                    <i class="fas fa-lock"></i> Parolni o'zgartirish
+                </a>
+            </div>
+
+            {% if recent_videos %}
+            <div class="profile-recent-videos">
+                <h2><i class="fas fa-clock"></i> So'nggi videolar</h2>
+                <div class="video-grid">
+                    {% for video in recent_videos %}
+                    <div class="video-card fade-in-up" data-delay="{{ forloop.counter0 }}">
+                        <div class="video-thumbnail-wrapper">
+                            {% if video.thumbnail %}
+                            <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+                            {% else %}
+                            <div class="video-thumbnail-placeholder">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            {% endif %}
+                            <div class="play-overlay">
+                                <a href="{% url 'video_detail' video.pk %}" class="play-link">
+                                    <i class="fas fa-play-circle"></i>
+                                </a>
+                            </div>
+                            <div class="video-badge">
+                                <i class="fas fa-eye"></i> {{ video.views_count }}
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>{{ video.title }}</h3>
+                            <div class="video-stats">
+                                <span><i class="fas fa-eye"></i> {{ video.views_count }}</span>
+                                {% if video.duration %}
+                                <span><i class="fas fa-clock"></i> {{ video.duration }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+

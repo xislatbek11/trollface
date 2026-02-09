@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening videolarim - Phonk Music</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>Phonk Music</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="{% url 'home' %}" class="nav-link">
+                        <i class="fas fa-home"></i> Bosh sahifa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'add_video' %}" class="nav-link">
+                        <i class="fas fa-plus-circle"></i> Video qo'shish
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1><i class="fas fa-user"></i> Mening videolarim</h1>
+            <a href="{% url 'add_video' %}" class="btn-primary">
+                <i class="fas fa-plus"></i> Yangi video qo'shish
+            </a>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if videos %}
+        <div class="video-grid">
+            {% for video in videos %}
+            <div class="video-card fade-in-up" data-delay="{{ forloop.counter0 }}">
+                <div class="video-thumbnail-wrapper">
+                    {% if video.thumbnail %}
+                    <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="video-thumbnail">
+                    {% else %}
+                    <div class="video-thumbnail-placeholder">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    {% endif %}
+                    <div class="play-overlay">
+                        <a href="{% url 'video_detail' video.pk %}" class="play-link">
+                            <i class="fas fa-play-circle"></i>
+                        </a>
+                    </div>
+                    <div class="video-badge">
+                        <i class="fas fa-eye"></i> {{ video.views_count }}
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>{{ video.title }}</h3>
+                    {% if video.artist %}
+                    <p class="artist">
+                        <i class="fas fa-user"></i> {{ video.artist }}
+                    </p>
+                    {% endif %}
+                    <div class="video-stats">
+                        <span><i class="fas fa-eye"></i> {{ video.views_count }}</span>
+                        {% if video.duration %}
+                        <span><i class="fas fa-clock"></i> {{ video.duration }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="video-actions">
+                        <a href="{% url 'video_detail' video.pk %}" class="btn-view">
+                            <i class="fas fa-eye"></i> Ko'rish
+                        </a>
+                        <a href="{% url 'edit_video' video.pk %}" class="btn-edit">
+                            <i class="fas fa-edit"></i> Tahrirlash
+                        </a>
+                        <a href="{% url 'delete_video' video.pk %}" class="btn-delete" onclick="return confirm('Videoni o\'chirishni xohlaysizmi?')">
+                            <i class="fas fa-trash"></i> O'chirish
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-videos">
+            <i class="fas fa-video-slash"></i>
+            <h2>Sizda hali videolar yo'q</h2>
+            <p>Birinchi videoni qo'shing va boshqalar bilan baham ko'ring!</p>
+            <a href="{% url 'add_video' %}" class="btn-primary">
+                <i class="fas fa-plus"></i> Video qo'shish
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+

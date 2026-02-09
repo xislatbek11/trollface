@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video tahrirlash - Phonk Music</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>Phonk Music</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="{% url 'home' %}" class="nav-link">
+                        <i class="fas fa-home"></i> Bosh sahifa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'my_videos' %}" class="nav-link">
+                        <i class="fas fa-user"></i> Mening videolarim
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2><i class="fas fa-edit"></i> Video tahrirlash</h2>
+                    <p>{{ video.title }}</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST" enctype="multipart/form-data" class="video-form">
+                    {% csrf_token %}
+                    
+                    <div class="form-group">
+                        <label for="{{ form.title.id_for_label }}">
+                            <i class="fas fa-heading"></i> Video nomi *
+                        </label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                            <div class="error-message">{{ form.title.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}">
+                            <i class="fas fa-align-left"></i> Tavsif
+                        </label>
+                        {{ form.description }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.video_file.id_for_label }}">
+                            <i class="fas fa-video"></i> Video fayl (MP4, WebM, OGG)
+                        </label>
+                        {% if video.video_file %}
+                        <p class="current-file">Joriy fayl: <a href="{{ video.video_file.url }}" target="_blank">{{ video.video_file.name }}</a></p>
+                        {% endif %}
+                        {{ form.video_file }}
+                        {% if form.video_file.errors %}
+                            <div class="error-message">{{ form.video_file.errors }}</div>
+                        {% endif %}
+                        <small class="form-help">Yangi fayl yuklasangiz, eski fayl o'rniga yangisi saqlanadi</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.video_url.id_for_label }}">
+                            <i class="fas fa-link"></i> Video URL
+                        </label>
+                        {{ form.video_url }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="{{ form.artist.id_for_label }}">
+                                <i class="fas fa-user"></i> Ijrochi
+                            </label>
+                            {{ form.artist }}
+                        </div>
+                        <div class="form-group">
+                            <label for="{{ form.duration.id_for_label }}">
+                                <i class="fas fa-clock"></i> Davomiyligi
+                            </label>
+                            {{ form.duration }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.thumbnail.id_for_label }}">
+                            <i class="fas fa-image"></i> Rasm
+                        </label>
+                        {% if video.thumbnail %}
+                        <p class="current-file">Joriy rasm: <img src="{{ video.thumbnail.url }}" alt="Thumbnail" style="max-width: 100px; border-radius: 5px;"></p>
+                        {% endif %}
+                        {{ form.thumbnail }}
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-save"></i> Saqlash
+                        </button>
+                        <a href="{% url 'my_videos' %}" class="btn-cancel">
+                            <i class="fas fa-times"></i> Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+

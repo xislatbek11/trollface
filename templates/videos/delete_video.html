@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video o'chirish - Phonk Music</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>Phonk Music</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item">
+                    <a href="{% url 'home' %}" class="nav-link">
+                        <i class="fas fa-home"></i> Bosh sahifa
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'my_videos' %}" class="nav-link">
+                        <i class="fas fa-user"></i> Mening videolarim
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <div class="form-card delete-card">
+                <div class="form-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Video o'chirish</h2>
+                </div>
+
+                <div class="delete-warning">
+                    <i class="fas fa-trash-alt"></i>
+                    <h3>{{ video.title }}</h3>
+                    <p>Bu videoni o'chirishni xohlaysizmi? Bu amalni qaytarib bo'lmaydi.</p>
+                </div>
+
+                <form method="POST" class="delete-form">
+                    {% csrf_token %}
+                    <div class="form-actions">
+                        <button type="submit" class="btn-delete-confirm">
+                            <i class="fas fa-trash"></i> Ha, o'chirish
+                        </button>
+                        <a href="{% url 'my_videos' %}" class="btn-cancel">
+                            <i class="fas fa-times"></i> Bekor qilish
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
+
